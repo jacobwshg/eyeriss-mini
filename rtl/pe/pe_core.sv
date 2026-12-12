@@ -1,6 +1,8 @@
 
 module pe_core
 #(
+	parameter int PE_ID  = 1,
+
 	parameter int DWIDTH = 16,
 
 	parameter int PSUM_COL_ID_WIDTH = 4,
@@ -100,8 +102,8 @@ module pe_core
 		if ( i_valid )
 		begin
 			$strobe(
-				"@%0t [ pe_core ] operands: weight = %0d ( 0x%0h ), iact = %0d ( 0x%0h )",
-				$time, i_weight, i_weight, i_iact, i_iact
+				"@%0t [ pe_core #%0d ] operands: weight = %0d ( 0x%0h ), iact = %0d ( 0x%0h )",
+				$time, PE_ID, i_weight, i_weight, i_iact, i_iact
 			);
 		end
 	end

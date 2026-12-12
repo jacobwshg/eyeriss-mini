@@ -737,8 +737,8 @@ module pe_ctrl
 		if ( rx_weight_valid && rx_weight_ready && !rx_ignore )
 		begin 
 			$strobe(
-				"@%0t [ pe_ctrl ] rx weight row_id=%0d, col_id=%0d, val=%0d( 0x%0h )",
-				$time, rx_weight_pkt.row_id, rx_weight_pkt.col_id,
+				"@%0t [ pe_ctrl #%0d ] rx weight row_id=%0d, col_id=%0d, val=%0d( 0x%0h )",
+				$time, PE_ID, rx_weight_pkt.row_id, rx_weight_pkt.col_id,
 				rx_weight_pkt.weight,
 				rx_weight_pkt.weight
 			);
@@ -746,8 +746,8 @@ module pe_ctrl
 		if ( tx_weight_valid && tx_weight_ready && !rx_ignore )
 		begin
 			$strobe(
-				"@%0t [ pe_ctrl ] tx weight row_id=%0d, col_id=%0d, val=%0d( 0x%0h )",
-				$time, tx_weight_pkt.row_id, tx_weight_pkt.col_id,
+				"@%0t [ pe_ctrl #%0d ] tx weight row_id=%0d, col_id=%0d, val=%0d( 0x%0h )",
+				$time, PE_ID, tx_weight_pkt.row_id, tx_weight_pkt.col_id,
 				tx_weight_pkt.weight,
 				tx_weight_pkt.weight
 			);

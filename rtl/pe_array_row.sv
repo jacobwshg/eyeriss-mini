@@ -68,6 +68,7 @@ module pe_array_row
 	logic [ PSUM_COL_ID_WIDTH-1:0 ] psum_col_id_r;
 
 	logic psum_ready;
+	logic [ ROW_PE_CNT-1:0 ] pe_psum_ready;
 	logic [ ROW_PE_CNT-1:0 ] pe_psum_valid;
 	logic psum_valid;
 	logic [ ROW_PE_CNT-1:0 ] [ PSUM_PKT_WIDTH-1:0 ] pe_psum_pkt;
@@ -96,6 +97,7 @@ module pe_array_row
 	logic [ ROW_PE_CNT-1:0 ] [ WEIGHT_PKT_WIDTH-1:0 ] pe_tx_weight_pkt;
 
 	assign iact_allready =  &pe_iact_ready;
+
 	assign psum_valid = psum_rd_en_r ? pe_psum_valid[ psum_local_pe_id_r ] : 1'b0;
 	assign psum_pkt   = pe_psum_pkt[ psum_local_pe_id_r ];
 
@@ -134,7 +136,7 @@ module pe_array_row
 		begin
 			psum_row_id_r <= i_psum_row_id;
 			psum_col_id_r <= i_psum_col_id;
-			psum_local_pe_id_r <= i_psum_row_id / ROW_PE_CNT;
+			psum_local_pe_id_r <= i_psum_row_id % ROW_PE_CNT;
 		end
 		
 	end: proc_rd_psum_reg
@@ -169,6 +171,8 @@ module pe_array_row
 	for ( genvar gi=0; gi<ROW_PE_CNT; ++gi )
 	begin: genblk_pe
 
+		localparam PE_ID = ID * ROW_PE_CNT + gi;
+
 		skidbuf #(
 			.DWIDTH ( WEIGHT_PKT_WIDTH ) 
 		) u_pe_rx_weight_skid (
@@ -183,7 +187,7 @@ module pe_array_row
 		);
 
 		pe #(
-			.PE_ID( ID * ROW_PE_CNT + gi ),
+			.PE_ID					( PE_ID ),
 
 			.DWIDTH					( DWIDTH ),
 
@@ -228,11 +232,13 @@ module pe_array_row
 			.o_weight_valid( pe_tx_weight_valid[ gi ] ),
 			.o_weight_pkt  ( pe_tx_weight_pkt  [ gi ] ),
 
-			.i_psum_ready( psum_ready ),
+			.i_psum_ready( pe_psum_ready[ gi ] ),
 			.o_psum_valid( pe_psum_valid[ gi ] ),
-			.o_psum_pkt  ( pe_psum_pkt[ gi ] )
+			.o_psum_pkt  ( pe_psum_pkt  [ gi ] )
 
 		);
+
+		assign pe_psum_ready[ gi ] = psum_ready && ( psum_local_pe_id_r === gi );
 
 		// skid <-> PE
 		assign weight_skid_i_ready[ gi ] = pe_rx_weight_ready[ gi ]; 

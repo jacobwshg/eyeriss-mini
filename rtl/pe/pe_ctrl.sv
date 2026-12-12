@@ -323,7 +323,7 @@ module pe_ctrl
 
 			S_RX_IGNORE:
 			begin
-				if ( rx_iact_initial_row_match )
+				if ( rx_iact_valid && rx_iact_initial_row_match )
 				begin
 					fsm_state_next = S_FILL;
 				end
@@ -380,7 +380,7 @@ module pe_ctrl
 			cfg_max_ifmap_col_id_r  <= i_cfg_max_ifmap_col_id;
 			cfg_max_filter_col_id_r <= i_cfg_max_filter_col_id;
 			cfg_max_ofmap_col_id_r  <= i_cfg_max_ofmap_col_id;
-			cfg_max_filter_row_id_r        <= i_cfg_max_filter_row_id;
+			cfg_max_filter_row_id_r <= i_cfg_max_filter_row_id;
 		end
 	end: proc_cfg_reg
 

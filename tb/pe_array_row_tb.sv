@@ -15,13 +15,13 @@ module pe_array_row_tb
 
 	parameter int DWIDTH = 16,
 
-	parameter int IFMAP_HEIGHT = 1,
-	parameter int IFMAP_WIDTH  = 2,
+	parameter int IFMAP_HEIGHT = 3,
+	parameter int IFMAP_WIDTH  = 3,
 	parameter int IACT_ROW_ID_WIDTH = $clog2( IFMAP_HEIGHT ) + 1,
 	parameter int IACT_COL_ID_WIDTH = $clog2( IFMAP_WIDTH  ) + 1,
 	parameter int IACT_PKT_WIDTH = IACT_ROW_ID_WIDTH + IACT_COL_ID_WIDTH + DWIDTH,
 
-	parameter int FILTER_HEIGHT = 1,
+	parameter int FILTER_HEIGHT = 2,
 	parameter int FILTER_WIDTH  = 2,
 	parameter int WEIGHT_ROW_ID_WIDTH = $clog2( FILTER_HEIGHT ) + 1,
 	parameter int WEIGHT_COL_ID_WIDTH = $clog2( FILTER_WIDTH  ) + 1,
@@ -303,8 +303,6 @@ module pe_array_row_tb
 						$time, weight_row_id, weight_col_id, weight
 					);
 					@( posedge clk );
-
-					@( posedge clk );
 					++x;
 				end
 
@@ -354,7 +352,7 @@ module pe_array_row_tb
 				end
 
 				$display(
-					"@%0t [ pe_array_row_tb ] psum [ %0d ][ %0d ] = %0d ( 0x%0h )",
+					"@%0t [ pe_array_row_tb ] PSUM [ %0d ][ %0d ] = %0d ( 0x%0h )",
 					$time, dut_psum_row_id, dut_psum_col_id, dut_psum, dut_psum
 				);
 				@ ( posedge clk );

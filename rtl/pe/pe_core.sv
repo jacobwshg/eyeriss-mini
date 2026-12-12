@@ -95,7 +95,7 @@ module pe_core
 	// If non-initial row window begin, need to reload psum as of previous
 	// row 
 	assign o_psum_rd_addr = psum_col_id_1_r;
-	assign o_psum_rd_en = ( wnd_begin_1_r && !is_initial_row_1_r );
+	assign o_psum_rd_en = ( valid_1_r && wnd_begin_1_r && !is_initial_row_1_r );
 
 	always_ff @ ( negedge clk )
 	begin

@@ -133,7 +133,7 @@ module pe_core
 
 	always_ff @ ( posedge clk )
 	begin: proc_mul
-	if ( en && valid_1_r )
+	if ( en )
 	begin
 		prod_1_r <= iact_r * weight_r;
 		prod_2_r <= prod_1_r; // retime

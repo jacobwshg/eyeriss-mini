@@ -16,7 +16,7 @@ module pe_array_row_tb
 	parameter int DWIDTH = 16,
 
 	parameter int IFMAP_HEIGHT = 1,
-	parameter int IFMAP_WIDTH  = 3,
+	parameter int IFMAP_WIDTH  = 2,
 	parameter int IACT_ROW_ID_WIDTH = $clog2( IFMAP_HEIGHT ) + 1,
 	parameter int IACT_COL_ID_WIDTH = $clog2( IFMAP_WIDTH  ) + 1,
 	parameter int IACT_PKT_WIDTH = IACT_ROW_ID_WIDTH + IACT_COL_ID_WIDTH + DWIDTH,

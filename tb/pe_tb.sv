@@ -387,7 +387,6 @@ module pe_tb
 	initial
 	begin: proc_rx_weight
 
-		// TODO
 		weight_ready = 1'b1;
 
 		for ( int y = 'h0; y < FILTER_HEIGHT; ++y )

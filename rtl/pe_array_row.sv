@@ -45,7 +45,7 @@ module pe_array_row
 
 	input  logic i_weight_valid,
 	input  logic [ WEIGHT_PKT_WIDTH-1:0 ] i_weight_pkt,
-	output logic o_weight_read,
+	output logic o_weight_ready,
 
 	// Req
 	input  logic [ PSUM_ROW_ID_WIDTH-1:0 ] i_psum_row_id,
@@ -71,7 +71,7 @@ module pe_array_row
 	logic [ ROW_PE_CNT-1:0 ] pe_psum_valid;
 	logic psum_valid;
 	logic [ ROW_PE_CNT-1:0 ] [ PSUM_PKT_WIDTH-1:0 ] pe_psum_pkt;
-	logic psum_pkt;
+	logic [ PSUM_PKT_WIDTH-1:0 ] psum_pkt;
 
 	logic cfg_valid_r;
 	logic [ IACT_COL_ID_WIDTH-1:0 ]   cfg_max_ifmap_col_id_r;
@@ -140,8 +140,10 @@ module pe_array_row
 	end: proc_rd_psum_reg
 
 	skidbuf #(
-		.DWIDTH ( DWIDTH ) 
+		.DWIDTH ( IACT_PKT_WIDTH ) 
 	) u_rx_iact_skid (
+		.clk( clk ),
+		.rst( rst ),
 		.i_valid( i_iact_valid ),
 		.i_data ( i_iact_pkt ),
 		.o_ready( o_iact_ready ),
@@ -151,8 +153,10 @@ module pe_array_row
 	);
 
 	skidbuf #(
-		.DWIDTH ( DWIDTH ) 
+		.DWIDTH ( PSUM_PKT_WIDTH ) 
 	) u_tx_psum_skid (
+		.clk( clk ),
+		.rst( rst ),
 		.i_valid( psum_valid ),
 		.i_data ( psum_pkt ),
 		.o_ready( psum_ready ),
@@ -166,8 +170,10 @@ module pe_array_row
 	begin: genblk_pe
 
 		skidbuf #(
-			.DWIDTH ( DWIDTH ) 
+			.DWIDTH ( WEIGHT_PKT_WIDTH ) 
 		) u_pe_rx_weight_skid (
+			.clk( clk ),
+			.rst( rst ),
 			.i_valid( weight_skid_i_valid[ gi ] ),
 			.i_data ( weight_skid_i_data [ gi ] ),
 			.o_ready( weight_skid_o_ready[ gi ] ),

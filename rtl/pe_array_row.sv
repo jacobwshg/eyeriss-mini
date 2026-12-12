@@ -25,7 +25,9 @@ module pe_array_row
 
 	parameter int IACT_SPAD_SIZE = ( 1 << IACT_COL_ID_WIDTH ),
 	parameter int WEIGHT_SPAD_SIZE = ( 1 << WEIGHT_COL_ID_WIDTH ),
-	parameter int PSUM_SPAD_SIZE = ( 1 << PSUM_COL_ID_WIDTH )
+	parameter int PSUM_SPAD_SIZE = ( 1 << PSUM_COL_ID_WIDTH ),
+
+	parameter int REG_IACT_ALLREADY = 1'b1
 
 )(
 	input  logic clk,
@@ -96,7 +98,33 @@ module pe_array_row
 	logic [ ROW_PE_CNT-1:0 ] pe_tx_weight_valid;
 	logic [ ROW_PE_CNT-1:0 ] [ WEIGHT_PKT_WIDTH-1:0 ] pe_tx_weight_pkt;
 
-	assign iact_allready =  &pe_iact_ready;
+	generate
+	if ( REG_IACT_ALLREADY )
+	begin: genblk_iact_allready_reg
+
+		logic iact_allready_r;
+		always_ff @ ( posedge clk )
+		begin: proc_iact_allready
+			if ( rst )
+			begin
+				iact_allready_r <= 1'b0;
+			end
+			else
+			begin
+				iact_allready_r <= &pe_iact_ready;
+			end
+		end: proc_iact_allready
+
+		assign iact_allready = iact_allready_r;
+
+	end: genblk_iact_allready_reg
+	else
+	begin: 	genblk_iact_allready_comb
+
+		assign iact_allready = &pe_iact_ready;
+
+	end:	genblk_iact_allready_comb
+	endgenerate
 
 	assign psum_valid = psum_rd_en_r ? pe_psum_valid[ psum_local_pe_id_r ] : 1'b0;
 	assign psum_pkt   = pe_psum_pkt[ psum_local_pe_id_r ];

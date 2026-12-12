@@ -204,6 +204,7 @@ module pe
 	 */
 
 	pe_core #( 
+		.PE_ID				( PE_ID ),
 		.DWIDTH			 	( DWIDTH ),
 		.PSUM_COL_ID_WIDTH  ( PSUM_COL_ID_WIDTH )
 	) u_core ( 

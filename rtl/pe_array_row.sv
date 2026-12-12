@@ -4,7 +4,6 @@ module pe_array_row
 	parameter int ID = 1,
 
 	parameter int ROW_PE_CNT = 4,
-	parameter int LOG_ROW_PE_CNT = $clog2( ROW_PE_CNT ),
 
 	parameter int DWIDTH = 16,
 
@@ -33,8 +32,6 @@ module pe_array_row
 	input  logic clk,
 	input  logic rst,
 
-	input  logic i_psum_rd_en,
-
 	input  logic i_cfg_valid,
 	input  logic [ IACT_COL_ID_WIDTH-1:0 ]   i_cfg_max_ifmap_col_id,
 	input  logic [ WEIGHT_COL_ID_WIDTH-1:0 ] i_cfg_max_filter_col_id,
@@ -50,6 +47,7 @@ module pe_array_row
 	output logic o_weight_ready,
 
 	// Req
+	input  logic i_psum_rd_en,
 	input  logic [ PSUM_ROW_ID_WIDTH-1:0 ] i_psum_row_id,
 	input  logic [ PSUM_COL_ID_WIDTH-1:0 ] i_psum_col_id,
 	// Resp
@@ -58,6 +56,8 @@ module pe_array_row
 	output logic [ PSUM_PKT_WIDTH-1:0] o_psum_pkt
 
 );
+
+	localparam int LOG_ROW_PE_CNT = $clog2( ROW_PE_CNT );
 
 	logic [ ROW_PE_CNT-1:0 ] pe_iact_ready;
 	logic iact_allready;

@@ -32,9 +32,6 @@ module pe_tb
 	parameter int PSUM_COL_ID_WIDTH = $clog2( OFMAP_WIDTH  ) + 1,
 	parameter int PSUM_PKT_WIDTH = PSUM_ROW_ID_WIDTH + PSUM_COL_ID_WIDTH + DWIDTH,
 
-	parameter logic IS_TOP_PE = 1'b0,
-	parameter logic IS_BOTTOM_PE = 1'b0,
-
 	parameter int IACT_SPAD_SIZE   = ( 1 << IACT_COL_ID_WIDTH ),
 	parameter int WEIGHT_SPAD_SIZE = ( 1 << WEIGHT_COL_ID_WIDTH ),
 	parameter int PSUM_SPAD_SIZE   = ( 1 << PSUM_COL_ID_WIDTH )
@@ -103,8 +100,6 @@ module pe_tb
 		.PSUM_ROW_ID_WIDTH		( PSUM_ROW_ID_WIDTH ),
 		.PSUM_COL_ID_WIDTH		( PSUM_COL_ID_WIDTH ),	
 		.PSUM_PKT_WIDTH			( PSUM_PKT_WIDTH ),
-		.IS_TOP_PE				( IS_TOP_PE ),
-		.IS_BOTTOM_PE			( IS_BOTTOM_PE ),
 		.IACT_SPAD_SIZE			( IACT_SPAD_SIZE ),
 		.WEIGHT_SPAD_SIZE		( WEIGHT_SPAD_SIZE ),
 		.PSUM_SPAD_SIZE			( PSUM_SPAD_SIZE )

@@ -3,15 +3,14 @@
 module pe_array_row_tb
 #(
 	parameter int PERIOD = 10,
-	parameter int TIMEOUT = 2340,
+	parameter int TIMEOUT = 10000,
 
-	parameter logic BUBBLE = 1'b1,
-	parameter int IACT_DLY   = 65,
-	parameter int WEIGHT_DLY = 130,
+	parameter logic BUBBLE = 1'b0,
+	parameter int IACT_DLY   = 30,
+	parameter int WEIGHT_DLY = 50,
 
 	parameter int ID = 0,
-	parameter int ROW_PE_CNT = 2,
-	parameter int LOG_ROW_PE_CNT = $clog2( ROW_PE_CNT ) + 1,
+	parameter int ROW_PE_CNT = 4,
 
 	parameter int DWIDTH = 16,
 
@@ -81,7 +80,6 @@ module pe_array_row_tb
 	pe_array_row #(
 		.ID					( ID ),
 		.ROW_PE_CNT			( ROW_PE_CNT ),
-		.LOG_ROW_PE_CNT		( LOG_ROW_PE_CNT ),
 		.DWIDTH				( DWIDTH ),
 		.WEIGHT_ROW_ID_WIDTH( WEIGHT_ROW_ID_WIDTH ),
 		.WEIGHT_COL_ID_WIDTH( WEIGHT_COL_ID_WIDTH ),

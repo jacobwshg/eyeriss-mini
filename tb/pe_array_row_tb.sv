@@ -9,13 +9,13 @@ module pe_array_row_tb
 	parameter int IACT_DLY   = 30,
 	parameter int WEIGHT_DLY = 50,
 
-	parameter int ID = 0,
-	parameter int ROW_PE_CNT = 4,
+	parameter int ID = 1,
+	parameter int ROW_PE_CNT = 2,
 
 	parameter int DWIDTH = 16,
 
-	parameter int IFMAP_HEIGHT = 3,
-	parameter int IFMAP_WIDTH  = 3,
+	parameter int IFMAP_HEIGHT = 4,
+	parameter int IFMAP_WIDTH  = 4,
 	parameter int IACT_ROW_ID_WIDTH = $clog2( IFMAP_HEIGHT ) + 1,
 	parameter int IACT_COL_ID_WIDTH = $clog2( IFMAP_WIDTH  ) + 1,
 	parameter int IACT_PKT_WIDTH = IACT_ROW_ID_WIDTH + IACT_COL_ID_WIDTH + DWIDTH,
@@ -37,6 +37,17 @@ module pe_array_row_tb
 	parameter int PSUM_SPAD_SIZE   = ( 1 << PSUM_COL_ID_WIDTH )
 )
 ();
+	localparam int TOTAL_ACTIVE_PE_CNT = IFMAP_HEIGHT - FILTER_HEIGHT + 1;
+
+	localparam int IFMAP_OFMAP_ROW_ID_BASE = ID * ROW_PE_CNT;
+
+	localparam int _ROW_ACTIVE_PE_CNT = ( TOTAL_ACTIVE_PE_CNT % ROW_PE_CNT );
+
+	localparam int ROW_ACTIVE_PE_CNT = 
+		( ID * ROW_PE_CNT >= TOTAL_ACTIVE_PE_CNT )
+		? 0 : (
+			_ROW_ACTIVE_PE_CNT === 0 ? ROW_PE_CNT : _ROW_ACTIVE_PE_CNT
+		);
 
 	logic clk;
 	logic rst;
@@ -228,9 +239,14 @@ module pe_array_row_tb
 		@( negedge rst );
 		#( PERIOD*10 );
 
-		for ( int y = 0; y < IFMAP_HEIGHT; ++y )
+		for ( int y = 0; y < OFMAP_HEIGHT + FILTER_HEIGHT; ++y )
 		begin
-			iact_row_id = y[ IACT_ROW_ID_WIDTH-1:0 ];
+			if ( IFMAP_OFMAP_ROW_ID_BASE + y >= IFMAP_HEIGHT )
+			begin
+				break;
+			end
+
+			iact_row_id = IFMAP_OFMAP_ROW_ID_BASE[ IACT_ROW_ID_WIDTH-1:0 ] + y[ IACT_ROW_ID_WIDTH-1:0 ];
 			for ( int x = 0; x < IFMAP_WIDTH; )
 			begin
 				iact_valid = 1'b0;
@@ -327,7 +343,10 @@ module pe_array_row_tb
 		psum_rd_col_id = 'h0;
 		psum_ready = 1'b1;
 		received_cnt = 0;
-		expected_cnt = OFMAP_HEIGHT * OFMAP_WIDTH;
+		// Each PE outputs a row of ofmap ( OFMAP_WIDTH elems )
+		// Only OFMAP_HEIGHT / ROW_PE_CNT elements in this row of the PE array
+		// operate
+		expected_cnt = OFMAP_WIDTH * ROW_ACTIVE_PE_CNT;
 
 		@( posedge rst );
 		@( negedge rst );
@@ -336,11 +355,11 @@ module pe_array_row_tb
 		// Issue ready requests for each ofmap entry in row ID * ROW_PE_CNT .. (ID+1)*ROW_PE_CNT - 1
 		for ( int r = 0; r < OFMAP_HEIGHT; ++r )
 		begin
+			psum_rd_row_id = ( IFMAP_OFMAP_ROW_ID_BASE + r );
 			for ( int c = 0; c < OFMAP_WIDTH; ++c )
 			begin
 				@( negedge clk );
 				psum_rd_en = 1'b1;
-				psum_rd_row_id = ( ID * ROW_PE_CNT + r );
 				psum_rd_col_id = c[ PSUM_COL_ID_WIDTH-1:0 ];
 
 				// Wait for valid psum response

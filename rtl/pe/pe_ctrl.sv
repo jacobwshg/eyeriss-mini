@@ -730,6 +730,11 @@ module pe_ctrl
 
 		end
 
+		if ( fsm_state_next !== fsm_state_r )
+		begin
+			safe_spad_weight_rd_addr_next = 1'b0;
+		end
+
 	end: proc_fill_compute_flush_comb
 
 	always_ff @ ( negedge clk )

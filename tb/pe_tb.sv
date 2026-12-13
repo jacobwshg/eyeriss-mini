@@ -10,18 +10,18 @@ module pe_tb
 	parameter int IACT_DLY   = 65,
 	parameter int WEIGHT_DLY = 130,
 
-	parameter int PE_ID = 3,
+	parameter int PE_ID = 0,
 
 	parameter int DWIDTH = 16,
 
-	parameter int IFMAP_HEIGHT = 6,
-	parameter int IFMAP_WIDTH  = 6,
+	parameter int IFMAP_HEIGHT = 3,
+	parameter int IFMAP_WIDTH  = 3,
 	parameter int IACT_ROW_ID_WIDTH = $clog2( IFMAP_HEIGHT ) + 1,
 	parameter int IACT_COL_ID_WIDTH = $clog2( IFMAP_WIDTH  ) + 1,
 	parameter int IACT_PKT_WIDTH = IACT_ROW_ID_WIDTH + IACT_COL_ID_WIDTH + DWIDTH,
 
-	parameter int FILTER_HEIGHT = 3,
-	parameter int FILTER_WIDTH  = 3,
+	parameter int FILTER_HEIGHT = 2,
+	parameter int FILTER_WIDTH  = 2,
 	parameter int WEIGHT_ROW_ID_WIDTH = $clog2( FILTER_HEIGHT ) + 1,
 	parameter int WEIGHT_COL_ID_WIDTH = $clog2( FILTER_WIDTH  ) + 1,
 	parameter int WEIGHT_PKT_WIDTH = WEIGHT_ROW_ID_WIDTH + WEIGHT_COL_ID_WIDTH + DWIDTH,

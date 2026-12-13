@@ -26,7 +26,7 @@ module pe_array_row
 	parameter int WEIGHT_SPAD_SIZE = ( 1 << WEIGHT_COL_ID_WIDTH ),
 	parameter int PSUM_SPAD_SIZE = ( 1 << PSUM_COL_ID_WIDTH ),
 
-	parameter int REG_IACT_ALLREADY = 1'b1
+	parameter int REG_IACT_ALLREADY = 1'b0
 
 )(
 	input  logic clk,

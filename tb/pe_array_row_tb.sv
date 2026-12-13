@@ -14,8 +14,8 @@ module pe_array_row_tb
 
 	parameter int DWIDTH = 16,
 
-	parameter int IFMAP_HEIGHT = 4,
-	parameter int IFMAP_WIDTH  = 4,
+	parameter int IFMAP_HEIGHT = 5,
+	parameter int IFMAP_WIDTH  = 5,
 	parameter int IACT_ROW_ID_WIDTH = $clog2( IFMAP_HEIGHT ) + 1,
 	parameter int IACT_COL_ID_WIDTH = $clog2( IFMAP_WIDTH  ) + 1,
 	parameter int IACT_PKT_WIDTH = IACT_ROW_ID_WIDTH + IACT_COL_ID_WIDTH + DWIDTH,
@@ -348,14 +348,17 @@ module pe_array_row_tb
 		// operate
 		expected_cnt = OFMAP_WIDTH * ROW_ACTIVE_PE_CNT;
 
+		$display( "[ pe_array_row_tb ] Expect %0d psums", expected_cnt );
+
 		@( posedge rst );
 		@( negedge rst );
 		#( PERIOD*10 );
 
 		// Issue ready requests for each ofmap entry in row ID * ROW_PE_CNT .. (ID+1)*ROW_PE_CNT - 1
-		for ( int r = 0; r < OFMAP_HEIGHT; ++r )
+		for ( int r = 0; r < ROW_ACTIVE_PE_CNT; ++r )
 		begin
 			psum_rd_row_id = ( IFMAP_OFMAP_ROW_ID_BASE + r );
+
 			for ( int c = 0; c < OFMAP_WIDTH; ++c )
 			begin
 				@( negedge clk );

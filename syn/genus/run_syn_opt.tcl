@@ -10,7 +10,5 @@ report_area   > ./rpt/area_post_syn_opt.rpt
 report_power  > ./rpt/power_post_syn_opt.rpt
 
 write_hdl > pe_array_syn.v
-
-exit
-
+write_sdc > pe_array_post_syn.sdc
 

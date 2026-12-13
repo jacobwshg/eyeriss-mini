@@ -9,6 +9,3 @@ report_timing > ./rpt/timing_post_syn_map.rpt
 report_area   > ./rpt/area_post_syn_map.rpt
 report_power  > ./rpt/power_post_syn_map.rpt
 
-exit
-
-

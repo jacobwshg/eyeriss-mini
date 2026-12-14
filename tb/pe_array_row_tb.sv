@@ -6,22 +6,22 @@ module pe_array_row_tb
 	parameter int TIMEOUT = 10000,
 
 	parameter logic BUBBLE = 1'b1,
-	parameter int IACT_DLY   = 130,
+	parameter int IACT_DLY   = 20,
 	parameter int WEIGHT_DLY = 60,
 
-	parameter int ID = 1,
+	parameter int ID = 2,
 	parameter int ROW_PE_CNT = 4,
 
 	parameter int DWIDTH = 16,
 
-	parameter int IFMAP_HEIGHT = 8,
-	parameter int IFMAP_WIDTH  = 8,
+	parameter int IFMAP_HEIGHT = 14,
+	parameter int IFMAP_WIDTH  = 14,
 	parameter int IACT_ROW_ID_WIDTH = $clog2( IFMAP_HEIGHT ) + 1,
 	parameter int IACT_COL_ID_WIDTH = $clog2( IFMAP_WIDTH  ) + 1,
 	parameter int IACT_PKT_WIDTH = IACT_ROW_ID_WIDTH + IACT_COL_ID_WIDTH + DWIDTH,
 
-	parameter int FILTER_HEIGHT = 3,
-	parameter int FILTER_WIDTH  = 3,
+	parameter int FILTER_HEIGHT = 2,
+	parameter int FILTER_WIDTH  = 2,
 	parameter int WEIGHT_ROW_ID_WIDTH = $clog2( FILTER_HEIGHT ) + 1,
 	parameter int WEIGHT_COL_ID_WIDTH = $clog2( FILTER_WIDTH  ) + 1,
 	parameter int WEIGHT_PKT_WIDTH = WEIGHT_ROW_ID_WIDTH + WEIGHT_COL_ID_WIDTH + DWIDTH,
@@ -41,13 +41,15 @@ module pe_array_row_tb
 
 	localparam int IFMAP_OFMAP_ROW_ID_BASE = ID * ROW_PE_CNT;
 
-	localparam int _ROW_ACTIVE_PE_CNT = ( TOTAL_ACTIVE_PE_CNT % ROW_PE_CNT );
+	localparam int _FINALROW_ACTIVE_PE_CNT = ( TOTAL_ACTIVE_PE_CNT % ROW_PE_CNT );
+
+	localparam int FINALROW_ACTIVE_PE_CNT = 
+		(  _FINALROW_ACTIVE_PE_CNT == 0 )
+		? ROW_PE_CNT : _FINALROW_ACTIVE_PE_CNT;
 
 	localparam int ROW_ACTIVE_PE_CNT = 
-		( ID * ROW_PE_CNT >= TOTAL_ACTIVE_PE_CNT )
-		? 0 : (
-			_ROW_ACTIVE_PE_CNT === 0 ? ROW_PE_CNT : _ROW_ACTIVE_PE_CNT
-		);
+		TOTAL_ACTIVE_PE_CNT - ( ID * ROW_PE_CNT ) > ROW_PE_CNT
+		? ROW_PE_CNT : FINALROW_ACTIVE_PE_CNT;
 
 	logic clk;
 	logic rst;

@@ -7,7 +7,8 @@ set_ccopt_property -cts_def_lock_clock_sinks_after_routing true
 
 setOptMode -unfixClkInstForOpt false
 
-create_ccopt_clock_tree_spec
+create_ccopt_clock_tree_spec \
+	-file clk_gen.ccopt
 
 ccopt_design
 

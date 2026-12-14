@@ -57,7 +57,22 @@ module pe_array_row
 
 );
 
+	localparam int ROW_PE_CNT_IS_POW2 = (
+		( ROW_PE_CNT > 0 ) &&
+		( ROW_PE_CNT === 2**( $clog2( ROW_PE_CNT ) ) )
+	);
+
 	localparam int LOG_ROW_PE_CNT = $clog2( ROW_PE_CNT );
+
+	generate
+	if ( !ROW_PE_CNT_IS_POW2 )
+	begin
+		initial
+		begin
+			$fatal( 1, "ROW_PE_CNT must be positive power of 2" );
+		end
+	end
+	endgenerate
 
 	logic [ ROW_PE_CNT-1:0 ] pe_iact_ready;
 	logic iact_allready;
